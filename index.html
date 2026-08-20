@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تدوين ما بعد الموقف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #eaebe3;
+    --surface: #f8f8f3;
+    --surface-2: #ffffff;
+    --text: #212e29;
+    --text-dim: #667169;
+    --teal: #3f6b5e;
+    --gold: #a6793e;
+    --clay: #8b5a4b;
+    --line: rgba(33,46,41,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    background: var(--bg);
+    color: var(--text);
+    font-family:'Tajawal', sans-serif;
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+  body{ min-height:100vh; overflow-x:hidden; }
+  .container{ max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== الغلاف ===== */
+  .hero{
+    position:relative;
+    padding: 90px 0 70px;
+    text-align:center;
+    overflow:hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .ripple-wrap{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    z-index:0; opacity:0.55;
+  }
+  .ripple-wrap svg{ width: 720px; max-width: 140%; height:auto; }
+  .ripple-circle{
+    fill:none; stroke: var(--teal); stroke-width: 1;
+    transform-origin: center;
+    animation: expand 7s ease-out infinite;
+  }
+  .ripple-circle.c2{ animation-delay: 2.3s; stroke: var(--gold); }
+  .ripple-circle.c3{ animation-delay: 4.6s; stroke: var(--clay); }
+  @keyframes expand{
+    0%   { r: 10;  opacity: 0.8; }
+    100% { r: 260; opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ripple-circle{ animation: none; opacity:0.12; }
+  }
+  .hero-content{ position:relative; z-index:1; }
+  .eyebrow{ font-size: 13px; letter-spacing: 0.5px; color: var(--teal); font-weight: 700; margin-bottom: 18px; }
+  h1{
+    font-family:'Amiri', serif; font-size: 44px; line-height: 1.5; font-weight: 700; color: var(--text);
+  }
+  h1 span{ color: var(--gold); }
+  .hero-sub{
+    margin-top: 22px; font-size: 17px; color: var(--text-dim); line-height: 2;
+    max-width: 560px; margin-inline: auto;
+  }
+
+  /* ===== أقسام عامة ===== */
+  section{ padding: 60px 0; border-bottom: 1px solid var(--line); }
+  .section-title{ font-family:'Amiri', serif; font-size: 26px; color: var(--text); margin-bottom: 10px; }
+  .section-sub{ font-size: 14.5px; color: var(--text-dim); margin-bottom: 28px; line-height: 1.9; }
+
+  .idea-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--teal);
+    border-radius: 4px;
+    padding: 26px 28px;
+    font-size: 16px;
+    line-height: 2.1;
+    color: var(--text);
+  }
+  .idea-card strong{ color: var(--gold); font-weight: 700; }
+
+  /* ===== بطاقات التمارين التفصيلية ===== */
+  .exercise{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 28px 30px;
+    margin-bottom: 20px;
+  }
+  .exercise-head{
+    display:flex; align-items:baseline; gap: 12px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--line); padding-bottom: 14px;
+  }
+  .exercise-num{
+    font-family:'Amiri', serif; font-size: 22px; color: var(--gold); flex-shrink:0;
+  }
+  .exercise-name{ font-family:'Amiri', serif; font-size: 20px; color: var(--text); }
+  .ex-row{ margin-bottom: 14px; }
+  .ex-row:last-child{ margin-bottom:0; }
+  .ex-label{ font-size: 12.5px; color: var(--teal); font-weight: 700; margin-bottom: 5px; }
+  .ex-text{ font-size: 15px; line-height: 1.95; color: var(--text-dim); }
+  .ex-text b{ color: var(--text); font-weight:500; }
+  .ex-example{
+    background: var(--surface-2);
+    border-inline-start: 2px solid var(--clay);
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.9;
+    border-radius: 3px;
+  }
+
+  /* ===== المفرغة ===== */
+  .journal-box{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 30px;
+  }
+  label{ display:block; font-size: 13.5px; color: var(--teal); font-weight: 700; margin-bottom: 8px; }
+  .field{ margin-bottom: 20px; }
+  textarea, input[type=text]{
+    width:100%;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--text);
+    font-family:'Tajawal', sans-serif;
+    font-size: 15px;
+    padding: 12px 14px;
+    resize: vertical;
+    line-height:1.8;
+  }
+  textarea::placeholder, input::placeholder{ color: #9aa39c; }
+  textarea:focus, input:focus{ outline: none; border-color: var(--gold); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--teal); color: #f8f8f3;
+    border:none; border-radius: 4px; padding: 12px 26px;
+    font-family:'Tajawal', sans-serif; font-size: 15px; font-weight: 700;
+    cursor:pointer; transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .btn:hover{ opacity:0.88; }
+  .btn:active{ transform: scale(0.98); }
+  .btn:focus-visible{ outline: 2px solid var(--gold); outline-offset: 3px; }
+  .hint{ font-size: 13px; color: var(--text-dim); margin-top: 10px; line-height:1.8; }
+
+  .archive-title{ font-size: 14px; color: var(--text-dim); margin: 44px 0 16px; font-weight: 700; }
+  .entry{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--clay);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    font-size: 14.5px;
+    line-height: 1.9;
+    transition: opacity 0.4s ease;
+  }
+  .entry .entry-date{ color: var(--gold); font-weight:700; font-size:13px; margin-bottom:8px; display:block; }
+  .entry .entry-label{ color: var(--teal); font-weight:700; }
+  .entry .entry-body{ color: var(--text-dim); margin-bottom: 8px; }
+  .entry-actions{ display:flex; justify-content:flex-end; margin-top:8px; }
+  .link-btn{
+    background:none; border:none; color: var(--text-dim);
+    font-family:'Tajawal', sans-serif; font-size: 12.5px;
+    cursor:pointer; text-decoration: underline; padding:4px;
+  }
+  .link-btn:hover{ color: var(--clay); }
+  .empty-state{
+    text-align:center; color: var(--text-dim); font-size: 14px; padding: 30px 10px;
+    border: 1px dashed var(--line); border-radius: 4px;
+  }
+
+  /* ===== جدول الأسبوع ===== */
+  table{ width:100%; border-collapse: collapse; font-size: 14.5px; margin-top: 10px; }
+  th, td{ padding: 14px 16px; text-align: right; border-bottom: 1px solid var(--line); }
+  th{ font-family:'Tajawal', sans-serif; font-weight:700; color: var(--teal); font-size: 13px; letter-spacing:0.3px; border-bottom: 1px solid var(--gold); }
+  td.day-cell{ color: var(--gold); font-weight:700; white-space:nowrap; }
+  td{ color: var(--text-dim); }
+  tr:last-child td{ border-bottom:none; }
+  .repeat-note{
+    margin-top: 22px; background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 4px; padding: 16px 20px; font-size: 14px; color: var(--text-dim); line-height: 1.9;
+  }
+  .repeat-note b{ color: var(--gold); }
+
+  footer{ text-align:center; padding: 40px 0 60px; color: var(--text-dim); font-size: 13px; }
+
+  @media (max-width: 600px){
+    h1{ font-size: 30px; }
+    .hero{ padding: 70px 0 50px; }
+    table{ font-size: 13px; }
+    th, td{ padding: 10px 8px; }
+    .exercise{ padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="ripple-wrap" aria-hidden="true">
+    <svg viewBox="0 0 500 500">
+      <circle class="ripple-circle c1" cx="250" cy="250" r="10"/>
+      <circle class="ripple-circle c2" cx="250" cy="250" r="10"/>
+      <circle class="ripple-circle c3" cx="250" cy="250" r="10"/>
+    </svg>
+  </div>
+  <div class="container hero-content">
+    <div class="eyebrow">تمرين التعافي السريع</div>
+    <h1>الكلام يعبر،<br><span>وأنت تبقى.</span></h1>
+    <p class="hero-sub">
+      هذي الصفحة مخصّصة لتمرين واحد: تفريغ ما تبقّى بداخلك بعد موقف مع شخص تحبه وتحترمه،
+      بدون رد عليه، وبدون تبرير له. الهدف إنك ترجع لهدوءك أسرع، مب إنك توقف تسمعه.
+    </p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-title">الفكرة</div>
+    <div class="idea-card">
+      اهتمامه الزائد تعبير عن محبته وقلقه عليك، مب مقياس لصحة قراراتك.
+      المشكلة الحقيقية مب في كلامه، المشكلة إن عقلك يمسك بالكلمة ويشغّلها من جديد
+      بعد ما الموقف يخلص. <strong>هذا التمرين يقصّر مدة التشغيل هذي</strong> —
+      تكتب الأثر مرة واحدة، تسيبه على الورق، وترجع لحياتك.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">التمارين بالتفصيل</div>
+    <div class="section-sub">خمسة تمارين، كل واحد يشتغل على لحظة مختلفة من الموقف — قبله، وقته، وبعده.</div>
+
+    <div class="exercise">
+      <div class="exercise-head"><span class="exercise-num">١</span><span class="exercise-name">الاستقبال بدون تخزين</span></div>
+      <div class="ex-row"><div class="ex-label">وش هو</div><div class="ex-text">تسمع كلامه كصوت يعبر، بدون ما تحلل معناه أو نيته لحظة سماعه.</div></div>
+      <div class="ex-row"><div class="ex-label">ليه يشتغل</div><div class="ex-text">عقلك يربط "التحليل الفوري" بـ"الأمان" — يحاول يفهم عشان يتحكم بالموقف، وهذا التحليل نفسه هو اللي يضخم الأثر. لما توقف التحليل اللحظي، الجملة تعبر وما تكبر.</div></div>
+      <div class="ex-row"><div class="ex-label">كيف تطبقه</div><div class="ex-text">وقت ما يتكلم، قول لنفسك داخليًا كلمة واحدة بسيطة مثل <b>"سمعت"</b>، وانتقل بذهنك لشي آخر بدون ما تكمل الجملة بتحليل.</div></div>
+      <div class="ex-example">مثال: يقول لك "ليش ما استشرتني قبل القرار؟" — بدل تحليل نيته أو صياغة رد بذهنك، تسجل داخليًا "سمعت الجملة" وتكمل حديثك أو يومك بشكل طبيعي.</div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-head"><span class="exercise-num">٢</span><span class="exercise-name">نقطة التوقف الجسدية</span></div>
+      <div class="ex-row"><div class="ex-label">وش هو</div><div class="ex-text">تحويل تركيزك من ذهنك إلى جسمك لحظة ما تحس بأول إشارة تأثر.</div></div>
+      <div class="ex-row"><div class="ex-label">ليه يشتغل</div><div class="ex-text">التوتر النفسي يترجم فورًا لتوتر جسدي — كتف مشدود، تنفس سطحي. والعكس صحيح أيضًا: إرخاء الجسد يقطع تصاعد التوتر الذهني من نفس اللحظة قبل ما يكبر.</div></div>
+      <div class="ex-row"><div class="ex-label">كيف تطبقه</div><div class="ex-text">أول ما تحس التأثر بادي، اخذ نفس واحد عميق وشد كتفك ثانيتين ثم فكّه، أو حرك رقبتك ببطء يمين وشمال.</div></div>
+      <div class="ex-example">مثال: بعد ملاحظة منه على قرار سويته، بدل ما تنشغل بصياغة رد، اخذ نفس عميق وحرر كتفك — هذا يمنع جسمك من الدخول في وضع تأهب كامل.</div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-head"><span class="exercise-num">٣</span><span class="exercise-name">تأجيل المعالجة</span></div>
+      <div class="ex-row"><div class="ex-label">وش هو</div><div class="ex-text">تسمح لنفسك تأجل التفكير بالموقف لوقت لاحق، بدل ما تعالجه فورًا وأنت لسا متأثر.</div></div>
+      <div class="ex-row"><div class="ex-label">ليه يشتغل</div><div class="ex-text">أغلب التفكير اللحظي مدفوع بعاطفة اللحظة، مب بوضوح فعلي. إعطاء مسافة زمنية يخفف حدة العاطفة، وغالبًا تكتشف إن الحاجة للمعالجة تختفي من نفسها.</div></div>
+      <div class="ex-row"><div class="ex-label">كيف تطبقه</div><div class="ex-text">قول لنفسك بهدوء <b>"بعالجها بعدين لو احتاجت"</b>، وامشِ فعليًا لنشاط آخر يشغل يدك أو ذهنك.</div></div>
+      <div class="ex-example">مثال: بعد موقف مزعج، بدل الجلوس تفكر فيه، روح صل أو اشتغل بشي يشغل يدك، وشوف بعد ساعتين أو ساعتين إذا لسا يحتاج تفكير أصلًا.</div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-head"><span class="exercise-num">٤</span><span class="exercise-name">الجملة الداخلية الثابتة</span></div>
+      <div class="ex-row"><div class="ex-label">وش هو</div><div class="ex-text">عبارة قصيرة وثابتة تكررها لنفسك داخليًا وقت الموقف، تذكرك بالحقيقة الأهم بدل الانجراف مع اللحظة.</div></div>
+      <div class="ex-row"><div class="ex-label">ليه يشتغل</div><div class="ex-text">العقل تحت الضغط يميل للجمل الجاهزة أسرع من التفكير المركب. جملة واحدة مكررة ومحضّرة مسبقًا تصير "مرساة" ترجع لها بسرعة بدل ما تدخل بجدل ذهني معقد.</div></div>
+      <div class="ex-row"><div class="ex-label">كيف تطبقه</div><div class="ex-text">اختر جملة واحدة بس، مثل <b>"هذا حرصه، وأنا بخير"</b>، وكررها ٣-٤ مرات داخل رأسك وقت الموقف أو بعده مباشرة.</div></div>
+      <div class="ex-example">مثال: وقت يعلق بقوة على قرار سويته، تكرر الجملة داخليًا بدل ما تدخل بمحاولة تفسير أو تبرير موقفك له.</div>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-head"><span class="exercise-num">٥</span><span class="exercise-name">تدوين ما بعد الموقف</span></div>
+      <div class="ex-row"><div class="ex-label">وش هو</div><div class="ex-text">كتابة قصيرة لتفريغ الأثر المتبقي بعد الموقف، بدون رد عليه وبدون تحليل عميق — للاستخدام فقط لو تراكم أثر بعد التمارين الأربعة السابقة.</div></div>
+      <div class="ex-row"><div class="ex-label">ليه يشتغل</div><div class="ex-text">الكتابة تنقل الفكرة من دائرة مغلقة تدور بالراس إلى شي منتهي على الورق، وهذا يفرغ الحمل الذهني بشكل ملموس أسرع من التفكير الصامت.</div></div>
+      <div class="ex-row"><div class="ex-label">كيف تطبقه</div><div class="ex-text">افتح أداة التدوين تحت، اكتب وش قال ووش تبقى منه بداخلك بجملتين بس، واعتبرها انتهت بعد الحفظ — بلا إعادة قراءة.</div></div>
+      <div class="ex-example">مثال: بعد جمعة عائلية فيها ملاحظات كثيرة، تكتب سطرين وتسيبها، بدل ما تفكر فيها طول الأسبوع اللي بعده.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">المفرغة</div>
+    <div class="journal-box">
+      <div class="field">
+        <label for="f-date">التاريخ أو الموقف</label>
+        <input type="text" id="f-date" placeholder="مثلاً: بعد صلاة المغرب عند جدي">
+      </div>
+      <div class="field">
+        <label for="f-said">وش قال</label>
+        <textarea id="f-said" rows="2" placeholder="اكتب الجملة أو الموقف بشكل مختصر"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-left">وش تبقّى منه بداخلك</label>
+        <textarea id="f-left" rows="3" placeholder="الشعور أو الفكرة اللي علقت، بدون تحليل"></textarea>
+      </div>
+      <button class="btn" id="save-btn" type="button">تفريغ وحفظ</button>
+      <div class="hint">بعد الحفظ، اعتبر الموضوع انتهى. رجوعك للأرشيف تحت اختياري وقت الحاجة بس.</div>
+    </div>
+
+    <div class="archive-title">الأرشيف</div>
+    <div id="entries-list"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">جدول أسبوع واحد</div>
+    <p class="hint" style="margin-bottom:18px;">كرر هذا الجدول كما هو أربع مرات متتالية (أربعة أسابيع).</p>
+    <table>
+      <thead>
+        <tr><th>اليوم</th><th>التمرين المركّز</th><th>ملاحظة</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="day-cell">الأحد</td><td>الاستقبال بدون تخزين</td><td>خل الكلام يعبر بدون تحليل لحظة سماعه</td></tr>
+        <tr><td class="day-cell">الاثنين</td><td>نقطة التوقف الجسدية</td><td>شد الكتف وفكّه أو نفس عميق عند أول إحساس بالتأثر</td></tr>
+        <tr><td class="day-cell">الثلاثاء</td><td>تأجيل المعالجة</td><td>"بعالجها بعدين لو احتاجت" وامشِ</td></tr>
+        <tr><td class="day-cell">الأربعاء</td><td>الجملة الداخلية الثابتة</td><td>كرر داخليًا: "هذا حرصه، وأنا بخير"</td></tr>
+        <tr><td class="day-cell">الخميس</td><td>الاستقبال بدون تخزين</td><td>إعادة تثبيت — بلا تحليل، بلا رد داخلي</td></tr>
+        <tr><td class="day-cell">الجمعة</td><td>نقطة التوقف الجسدية</td><td>يوم التجمعات العائلية غالبًا، أفضل فرصة للتمرين الفعلي</td></tr>
+        <tr><td class="day-cell">السبت</td><td>تدوين ما بعد الموقف</td><td>فقط لو تراكم أثر خلال الأسبوع، سجّله وسيبه</td></tr>
+      </tbody>
+    </table>
+    <div class="repeat-note">
+      كرره <b>٤ مرات</b> بنفس الترتيب. الهدف مب حفظ الجدول، الهدف تكرار الحركة نفسها
+      حتى تصير تلقائية بدون ما تفكر فيها.
+    </div>
+  </div>
+</section>
+
+<footer>هذي أداة شخصية للتعافي السريع، مب علاج نفسي متخصص.</footer>
+
+<script>
+(function(){
+  const STORAGE_KEY = 'situation-journal-entries';
+  const listEl = document.getElementById('entries-list');
+  const saveBtn = document.getElementById('save-btn');
+  const fDate = document.getElementById('f-date');
+  const fSaid = document.getElementById('f-said');
+  const fLeft = document.getElementById('f-left');
+
+  function escapeHtml(str){
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  function render(entries){
+    if(!entries || entries.length === 0){
+      listEl.innerHTML = '<div class="empty-state">الأرشيف فاضي الحين. أول تدوينة تظهر هنا بعد الحفظ.</div>';
+      return;
+    }
+    const sorted = entries.slice().reverse();
+    listEl.innerHTML = sorted.map((e, idx) => {
+      const realIndex = entries.length - 1 - idx;
+      const opacity = Math.max(0.55, 1 - idx * 0.07);
+      return `<div class="entry" style="opacity:${opacity}">
+        <span class="entry-date">${escapeHtml(e.date || 'بلا تاريخ')}</span>
+        <div class="entry-body"><span class="entry-label">قال: </span>${escapeHtml(e.said || '')}</div>
+        <div class="entry-body"><span class="entry-label">تبقّى: </span>${escapeHtml(e.left || '')}</div>
+        <div class="entry-actions">
+          <button class="link-btn" data-index="${realIndex}">تفريغ نهائي — حذف</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    listEl.querySelectorAll('.link-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const i = parseInt(btn.getAttribute('data-index'), 10);
+        await deleteEntry(i);
+      });
+    });
+  }
+
+  async function loadEntries(){
+    try{
+      const result = await window.storage.get(STORAGE_KEY, false);
+      if(result && result.value){
+        return JSON.parse(result.value);
+      }
+      return [];
+    }catch(err){
+      return [];
+    }
+  }
+
+  async function saveEntries(entries){
+    try{
+      const result = await window.storage.set(STORAGE_KEY, JSON.stringify(entries), false);
+      if(!result){
+        console.error('فشل حفظ التدوينة');
+      }
+    }catch(err){
+      console.error('خطأ في الحفظ', err);
+    }
+  }
+
+  async function deleteEntry(index){
+    const entries = await loadEntries();
+    entries.splice(index, 1);
+    await saveEntries(entries);
+    render(entries);
+  }
+
+  saveBtn.addEventListener('click', async () => {
+    const date = fDate.value.trim();
+    const said = fSaid.value.trim();
+    const left = fLeft.value.trim();
+    if(!said && !left){
+      fLeft.focus();
+      return;
+    }
+    const entries = await loadEntries();
+    entries.push({ date, said, left });
+    await saveEntries(entries);
+    fDate.value = ''; fSaid.value = ''; fLeft.value = '';
+    render(entries);
+  });
+
+  (async () => {
+    const entries = await loadEntries();
+    render(entries);
+  })();
+})();
+</script>
+
+</body>
+</html>
